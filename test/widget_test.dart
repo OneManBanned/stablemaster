@@ -6,6 +6,6 @@ import 'package:stablemaster/main.dart';
 void main() {
   testWidgets('StablemasterApp renders', (WidgetTester tester) async {
     await tester.pumpWidget(const ProviderScope(child: StablemasterApp()));
-    expect(find.text('Stablemaster'), findsOneWidget);
+    expect(find.text('Hakuho'), findsOneWidget);
   });
 }

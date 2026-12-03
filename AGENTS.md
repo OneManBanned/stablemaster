@@ -47,7 +47,7 @@ inside widgets. If a rule changes, it changes in `domain/`, not in the UI.
 - `Rikishi` is the domain term for a wrestler.
 - Rikishi stats, grouped (this list is the UI contract until the model exists;
   once `rikishi.dart` exists, the code is the contract):
-  - Measurements: name, age, heightCm, weightKg, rank, metabolicEfficiency.
+  - Measurements: name, age, heightCm, weightKg, rank, metabolicEfficiency, durability.
   - Shin: spirit, composure, discipline (0–20); morale (0–100%).
   - Gi: oshi, yotsu, tachiai, footwork (0–20).
   - Tai: power, balance, stamina (0–20); fatigue (0–100%).
