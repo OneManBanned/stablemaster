@@ -1,0 +1,111 @@
+/// Domain model representing a sumo wrestler (rikishi).
+class Rikishi {
+  const Rikishi({
+    required this.name,
+    required this.age,
+    required this.heightCm,
+    required this.weightKg,
+    required this.rank,
+    required this.metabolicEfficiency,
+    required this.durability,
+    required this.spirit,
+    required this.composure,
+    required this.discipline,
+    required this.morale,
+    required this.oshi,
+    required this.yotsu,
+    required this.tachiai,
+    required this.footwork,
+    required this.power,
+    required this.balance,
+    required this.stamina,
+    required this.fatigue,
+    required this.cooking,
+    required this.cleaning,
+    required this.maintenance,
+  }) : assert(
+         metabolicEfficiency >= 0 && metabolicEfficiency <= 20,
+         'metabolicEfficiency must be between 0 and 20',
+       ),
+       assert(
+         durability >= 0 && durability <= 20,
+         'durability must be between 0 and 20',
+       ),
+       assert(spirit >= 0 && spirit <= 20, 'spirit must be between 0 and 20'),
+       assert(
+         composure >= 0 && composure <= 20,
+         'composure must be between 0 and 20',
+       ),
+       assert(
+         discipline >= 0 && discipline <= 20,
+         'discipline must be between 0 and 20',
+       ),
+       assert(morale >= 0 && morale <= 100, 'morale must be between 0 and 100'),
+       assert(oshi >= 0 && oshi <= 20, 'oshi must be between 0 and 20'),
+       assert(yotsu >= 0 && yotsu <= 20, 'yotsu must be between 0 and 20'),
+       assert(
+         tachiai >= 0 && tachiai <= 20,
+         'tachiai must be between 0 and 20',
+       ),
+       assert(
+         footwork >= 0 && footwork <= 20,
+         'footwork must be between 0 and 20',
+       ),
+       assert(power >= 0 && power <= 20, 'power must be between 0 and 20'),
+       assert(
+         balance >= 0 && balance <= 20,
+         'balance must be between 0 and 20',
+       ),
+       assert(
+         stamina >= 0 && stamina <= 20,
+         'stamina must be between 0 and 20',
+       ),
+       assert(
+         fatigue >= 0 && fatigue <= 100,
+         'fatigue must be between 0 and 100',
+       ),
+       assert(
+         cooking >= 0 && cooking <= 20,
+         'cooking must be between 0 and 20',
+       ),
+       assert(
+         cleaning >= 0 && cleaning <= 20,
+         'cleaning must be between 0 and 20',
+       ),
+       assert(
+         maintenance >= 0 && maintenance <= 20,
+         'maintenance must be between 0 and 20',
+       );
+
+  // Measurements
+  final String name;
+  final int age;
+  final double heightCm;
+  final double weightKg;
+  final String rank;
+  final int metabolicEfficiency;
+  final int durability;
+
+  // Shin (Heart)
+  final int spirit;
+  final int composure;
+  final int discipline;
+  final double morale;
+
+  // Gi (Technique)
+  final int oshi;
+  final int yotsu;
+  final int tachiai;
+  final int footwork;
+
+  // Tai (Body)
+  final int power;
+  final int balance;
+  final int stamina;
+  final double fatigue;
+
+  // Kaji (Housework)
+  final int cooking;
+  final int cleaning;
+  final int maintenance;
+}
