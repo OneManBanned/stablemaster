@@ -44,15 +44,9 @@ inside widgets. If a rule changes, it changes in `domain/`, not in the UI.
 - Dispose subscriptions and controllers; check `context.mounted` after `await`.
 
 ## Domain Notes
-- `Rikishi` is the domain term for a wrestler.
-- Rikishi stats, grouped (this list is the UI contract until the model exists;
-  once `rikishi.dart` exists, the code is the contract):
-  - Measurements: name, age, heightCm, weightKg, rank, metabolicEfficiency, durability.
-  - Shin: spirit, composure, discipline (0–20); morale (0–100%).
-  - Gi: oshi, yotsu, tachiai, footwork (0–20).
-  - Tai: power, balance, stamina (0–20); fatigue (0–100%).
-  - Kaji: cooking, cleaning, maintenance (0–20).
-- Fatigue and morale are condition gauges, not ability. Render as bars.
+- Fatigue and morale are condition gauges, not ability.
 - `rank` is a String placeholder; do not extend its format without asking.
 - Match sim must be deterministic; seed RNG in tests.
 - Stat caps and decay rates are design decisions; do not tune without asking.
+- `metabolicEfficiency` and `durability` are hidden attributes; never render
+  them on the Sumo Card.
