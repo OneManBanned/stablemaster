@@ -30,6 +30,18 @@ class RikishiCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(measurements),
+            const SizedBox(height: 4),
+            Row(
+              children: [
+                Text(rikishi.nationality),
+                const Text(' · '),
+                Text(rikishi.hometown),
+              ],
+            ),
+            if (rikishi.university != null) ...[
+              const SizedBox(height: 4),
+              Text(rikishi.university!),
+            ],
             const Divider(),
             _ConditionSection(morale: rikishi.morale, fatigue: rikishi.fatigue),
             const Divider(),

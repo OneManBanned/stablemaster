@@ -3,12 +3,17 @@ import 'package:stablemaster/domain/models/rikishi.dart';
 
 const _maxedRikishi = Rikishi(
   name: 'Hakuho',
+  id: 'hakuho-01',
+  hometown: 'Ulaanbaatar',
+  nationality: 'Mongolian',
+  university: 'Meiji University',
   age: 25,
   heightCm: 190.0,
   weightKg: 180.0,
   rank: 'Yokozuna',
   metabolicEfficiency: 20,
   durability: 20,
+  potential: 20,
   spirit: 20,
   composure: 20,
   discipline: 20,
@@ -29,12 +34,17 @@ const _maxedRikishi = Rikishi(
 void main() {
   test('Rikishi fields read back with their constructed values', () {
     expect(_maxedRikishi.name, 'Hakuho');
+    expect(_maxedRikishi.id, 'hakuho-01');
+    expect(_maxedRikishi.hometown, 'Ulaanbaatar');
+    expect(_maxedRikishi.nationality, 'Mongolian');
+    expect(_maxedRikishi.university, 'Meiji University');
     expect(_maxedRikishi.age, 25);
     expect(_maxedRikishi.heightCm, 190.0);
     expect(_maxedRikishi.weightKg, 180.0);
     expect(_maxedRikishi.rank, 'Yokozuna');
     expect(_maxedRikishi.metabolicEfficiency, 20);
     expect(_maxedRikishi.durability, 20);
+    expect(_maxedRikishi.potential, 20);
     expect(_maxedRikishi.spirit, 20);
     expect(_maxedRikishi.composure, 20);
     expect(_maxedRikishi.discipline, 20);
@@ -55,12 +65,17 @@ void main() {
   test('two const Rikishi instances with identical values are identical', () {
     const duplicate = Rikishi(
       name: 'Hakuho',
+      id: 'hakuho-01',
+      hometown: 'Ulaanbaatar',
+      nationality: 'Mongolian',
+      university: 'Meiji University',
       age: 25,
       heightCm: 190.0,
       weightKg: 180.0,
       rank: 'Yokozuna',
       metabolicEfficiency: 20,
       durability: 20,
+      potential: 20,
       spirit: 20,
       composure: 20,
       discipline: 20,

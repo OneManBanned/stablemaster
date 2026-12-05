@@ -6,12 +6,17 @@ import 'package:stablemaster/domain/models/rikishi.dart';
 final sampleRikishiProvider = Provider<Rikishi>(
   (ref) => const Rikishi(
     name: 'Hakuho',
+    id: 'hakuho-01',
+    hometown: 'Ulaanbaatar',
+    nationality: 'Mongolian',
+    university: 'Meiji University',
     age: 25,
     heightCm: 190.0,
     weightKg: 180.0,
     rank: 'Yokozuna',
     metabolicEfficiency: 20,
     durability: 20,
+    potential: 20,
     spirit: 20,
     composure: 20,
     discipline: 20,

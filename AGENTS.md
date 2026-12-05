@@ -48,5 +48,7 @@ inside widgets. If a rule changes, it changes in `domain/`, not in the UI.
 - `rank` is a String placeholder; do not extend its format without asking.
 - Match sim must be deterministic; seed RNG in tests.
 - Stat caps and decay rates are design decisions; do not tune without asking.
-- `metabolicEfficiency` and `durability` are hidden attributes; never render
+- `metabolicEfficiency`, 'potential' and `durability` are hidden attributes; never render
   them on the Sumo Card.
+- `potential` is a shared growth budget across ability stats, not a per-stat
+  ceiling.

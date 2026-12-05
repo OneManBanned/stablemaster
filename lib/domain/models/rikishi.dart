@@ -2,12 +2,17 @@
 class Rikishi {
   const Rikishi({
     required this.name,
+    required this.id,
+    required this.hometown,
+    required this.nationality,
+    this.university,
     required this.age,
     required this.heightCm,
     required this.weightKg,
     required this.rank,
     required this.metabolicEfficiency,
     required this.durability,
+    required this.potential,
     required this.spirit,
     required this.composure,
     required this.discipline,
@@ -30,6 +35,10 @@ class Rikishi {
        assert(
          durability >= 0 && durability <= 20,
          'durability must be between 0 and 20',
+       ),
+       assert(
+         potential >= 0 && potential <= 20,
+         'potential must be between 0 and 20',
        ),
        assert(spirit >= 0 && spirit <= 20, 'spirit must be between 0 and 20'),
        assert(
@@ -79,12 +88,17 @@ class Rikishi {
 
   // Measurements
   final String name;
+  final String id;
+  final String hometown;
+  final String nationality;
+  final String? university;
   final int age;
   final double heightCm;
   final double weightKg;
   final String rank;
   final int metabolicEfficiency;
   final int durability;
+  final int potential;
 
   // Shin (Heart)
   final int spirit;
