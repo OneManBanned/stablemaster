@@ -48,6 +48,7 @@ void main() {
       expect(rikishi.nationality, 'Japanese');
       expect(rikishi.id, matches(hexIdPattern));
 
+      expect(RegExp(r'^Waka(no)?[a-z]+$').hasMatch(rikishi.name), isTrue); 
       expect(rikishi.potential, inInclusiveRange(8, 20));
       expect(rikishi.metabolicEfficiency, inInclusiveRange(0, 20));
       expect(rikishi.durability, inInclusiveRange(0, 20));
@@ -120,4 +121,22 @@ void main() {
       }
     }
   });
-}
+
+ test('a generated batch has unique names', () {
+    final rng = Random(42);
+    final names = <String>{};
+    final rookies = <Rikishi>[];
+    for (var i = 0; i < 20; i++) {
+      final rookie = generateRookie(
+        rng,
+        rosterIndex: i,
+        existingNames: names,
+      );
+      names.add(rookie.name);
+      rookies.add(rookie);
+    }
+    expect(names.length, 20);
+    expect(rookies.map((r) => r.name).toSet().length, 20);
+  });
+} 
+

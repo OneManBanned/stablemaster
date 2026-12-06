@@ -6,14 +6,23 @@ import 'dart:math';
 
 import 'package:stablemaster/domain/data/name_pools.dart';
 import 'package:stablemaster/domain/models/rikishi.dart';
+import 'package:stablemaster/domain/factories/shikona_generator.dart';
 
 /// Ability-point thresholds for tsukedashi entry, derived from the
 /// 3–11 core band (mean ≈ 73, sd ≈ 8.5).
 const _makushitaThreshold = 85;
 const _sandanmeThreshold = 75;
 
+
 /// Generates a randomized Japanese rookie [Rikishi] using [rng].
-Rikishi generateRookie(Random rng, {required int rosterIndex}) {
+///
+/// [existingNames] is not mutated; callers generating a batch must
+/// accumulate each returned name into the set themselves.
+    Rikishi generateRookie(
+  Random rng, {
+    required int rosterIndex,
+     Set<String> existingNames = const {}
+     }) {
   // 1 & 2. University first (determines age band), then age.
   final String? university = rng.nextDouble() < 0.20
       ? universities[rng.nextInt(universities.length)]
@@ -81,7 +90,7 @@ Rikishi generateRookie(Random rng, {required int rosterIndex}) {
   final double morale = _rollMorale(rng, rank);
 
   // 12. Name, hometown, and 32-char hex ID.
-  final String name = shikona[rng.nextInt(shikona.length)];
+  final String name =  generateShikona(rng, existingNames: existingNames);
   final String hometown = hometowns[rng.nextInt(hometowns.length)];
   final String id = List.generate(
     16,
