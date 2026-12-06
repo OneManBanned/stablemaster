@@ -1,26 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:stablemaster/domain/models/rikishi.dart';
 import 'package:stablemaster/presentation/widgets/rikishi_card.dart';
+
+import '../helpers/build_rikishi.dart';
 
 void main() {
   testWidgets('RikishiCard renders visible stats and hides hidden attributes', (
     WidgetTester tester,
   ) async {
-    const rikishi = Rikishi(
-      name: 'Hakuho',
-      id: 'hakuho-01',
-      hometown: 'Ulaanbaatar',
-      nationality: 'Mongolian',
-      university: 'Meiji University',
-      age: 25,
-      heightCm: 190.0,
-      weightKg: 180.0,
-      rank: 'Yokozuna',
-      metabolicEfficiency: 20,
-      durability: 20,
-      potential: 20,
+    final rikishi = buildRikishi(
       spirit: 18,
       composure: 17,
       discipline: 16,
@@ -39,7 +28,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      const MaterialApp(
+      MaterialApp(
         home: Scaffold(
           body: RikishiCard(rikishi: rikishi),
         ),
@@ -79,19 +68,8 @@ void main() {
   testWidgets('RikishiCard omits university line when university is null', (
     WidgetTester tester,
   ) async {
-    const rikishi = Rikishi(
-      name: 'Hakuho',
-      id: 'hakuho-01',
-      hometown: 'Ulaanbaatar',
-      nationality: 'Mongolian',
+    final rikishi = buildRikishi(
       university: null,
-      age: 25,
-      heightCm: 190.0,
-      weightKg: 180.0,
-      rank: 'Yokozuna',
-      metabolicEfficiency: 20,
-      durability: 20,
-      potential: 20,
       spirit: 18,
       composure: 17,
       discipline: 16,
@@ -110,7 +88,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      const MaterialApp(
+      MaterialApp(
         home: Scaffold(
           body: RikishiCard(rikishi: rikishi),
         ),

@@ -1,35 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stablemaster/domain/models/rikishi.dart';
 
-const _maxedRikishi = Rikishi(
-  name: 'Hakuho',
-  id: 'hakuho-01',
-  hometown: 'Ulaanbaatar',
-  nationality: 'Mongolian',
-  university: 'Meiji University',
-  age: 25,
-  heightCm: 190.0,
-  weightKg: 180.0,
-  rank: 'Yokozuna',
-  metabolicEfficiency: 20,
-  durability: 20,
-  potential: 20,
-  spirit: 20,
-  composure: 20,
-  discipline: 20,
-  morale: 100.0,
-  oshi: 20,
-  yotsu: 20,
-  tachiai: 20,
-  footwork: 20,
-  power: 20,
-  balance: 20,
-  stamina: 20,
-  fatigue: 0.0,
-  cooking: 20,
-  cleaning: 20,
-  maintenance: 20,
-);
+import '../helpers/build_rikishi.dart';
+
+final _maxedRikishi = buildRikishi();
 
 void main() {
   test('Rikishi fields read back with their constructed values', () {
@@ -63,6 +37,36 @@ void main() {
   });
 
   test('two const Rikishi instances with identical values are identical', () {
+    const first = Rikishi(
+      name: 'Hakuho',
+      id: 'hakuho-01',
+      hometown: 'Ulaanbaatar',
+      nationality: 'Mongolian',
+      university: 'Meiji University',
+      age: 25,
+      heightCm: 190.0,
+      weightKg: 180.0,
+      rank: 'Yokozuna',
+      metabolicEfficiency: 20,
+      durability: 20,
+      potential: 20,
+      spirit: 20,
+      composure: 20,
+      discipline: 20,
+      morale: 100.0,
+      oshi: 20,
+      yotsu: 20,
+      tachiai: 20,
+      footwork: 20,
+      power: 20,
+      balance: 20,
+      stamina: 20,
+      fatigue: 0.0,
+      cooking: 20,
+      cleaning: 20,
+      maintenance: 20,
+    );
+
     const duplicate = Rikishi(
       name: 'Hakuho',
       id: 'hakuho-01',
@@ -93,6 +97,6 @@ void main() {
       maintenance: 20,
     );
 
-    expect(identical(_maxedRikishi, duplicate), isTrue);
+    expect(identical(first, duplicate), isTrue);
   });
 }
