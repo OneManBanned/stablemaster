@@ -4,9 +4,10 @@ import 'package:stablemaster/domain/models/rikishi.dart';
 
 /// Displays a [Rikishi]'s shikona, measurements, and rank in a list row.
 class RikishiSummaryTile extends StatelessWidget {
-  const RikishiSummaryTile({super.key, required this.rikishi});
+  const RikishiSummaryTile({super.key, required this.rikishi, this.onTap});
 
   final Rikishi rikishi;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +20,7 @@ class RikishiSummaryTile extends StatelessWidget {
       title: Text(rikishi.name),
       subtitle: Text(measurements),
       trailing: Text(rikishi.rank),
+      onTap: onTap,
     );
   }
 }
