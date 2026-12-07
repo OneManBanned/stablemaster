@@ -1,4 +1,4 @@
-# AGENTS.md — Heya (Stablemaster)
+Heya (Stablemaster)
 
 ## Project Overview
 A turn-based sumo stable management game for mobile, built with Flutter.
@@ -20,8 +20,8 @@ stable UI, room management).
 
 ## Architecture (Hard Boundary)
 - `lib/domain/` — Pure Dart. **No Flutter imports.** Game models (`Rikishi`,
-  `Stable`, `DayState`, `MatchResult`), the match simulation engine, training
-  progression, and game rules. This layer is the source of truth.
+  `StableState`, `GameTime`, `MatchResult`), the match simulation engine, training
+  progression, and game rules.
 - `lib/data/` — Repositories and persistence (save/load).
 - `lib/application/` — Riverpod notifiers and providers. Bridges domain to UI.
 - `lib/presentation/` — Flutter widgets and screens only. Knows nothing about
@@ -48,7 +48,9 @@ inside widgets. If a rule changes, it changes in `domain/`, not in the UI.
 - `rank` is a String placeholder; do not extend its format without asking.
 - Match sim must be deterministic; seed RNG in tests.
 - Stat caps and decay rates are design decisions; do not tune without asking.
-- `metabolicEfficiency`, 'potential' and `durability` are hidden attributes; never render
+- `metabolicEfficiency`, `potential`, and `durability` are hidden attributes; never render
   them on the Sumo Card.
 - `potential` is a shared growth budget across ability stats, not a per-stat
   ceiling.
+  - Time is modelled as `GameTime` (day + `TimePhase`). Phases cycle
+  morning → afternoon → evening, then the day increments.
