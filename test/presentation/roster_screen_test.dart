@@ -1,8 +1,6 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:stablemaster/application/providers.dart';
 import 'package:stablemaster/presentation/screens/rikishi_detail_screen.dart';
 import 'package:stablemaster/presentation/screens/roster_screen.dart';
 import 'package:stablemaster/presentation/widgets/rikishi_card.dart';
@@ -20,10 +18,7 @@ void main() {
     ];
 
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: [rosterProvider.overrideWithValue(roster)],
-        child: const MaterialApp(home: RosterScreen()),
-      ),
+      MaterialApp(home: RosterScreen(roster: roster)),
     );
 
     expect(find.byType(RikishiSummaryTile), findsNWidgets(2));
@@ -42,10 +37,7 @@ void main() {
     ];
 
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: [rosterProvider.overrideWithValue(roster)],
-        child: const MaterialApp(home: RosterScreen()),
-      ),
+      MaterialApp(home: RosterScreen(roster: roster)),
     );
 
     await tester.tap(find.byType(RikishiSummaryTile).first);
