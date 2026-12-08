@@ -31,4 +31,38 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('HeyaScreen displays all six room titles', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const ProviderScope(child: MaterialApp(home: HeyaScreen())),
+    );
+
+    const roomTitles = [
+      'Entrance',
+      'Training',
+      'Kitchen',
+      'Dorms',
+      'Washroom',
+      'Private Quarters',
+    ];
+
+    for (final title in roomTitles) {
+      expect(find.text(title), findsOneWidget);
+    }
+  });
+
+  testWidgets('tapping Training card shows coming soon SnackBar', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const ProviderScope(child: MaterialApp(home: HeyaScreen())),
+    );
+
+    await tester.tap(find.text('Training'));
+    await tester.pump();
+
+    expect(find.text('Training menu coming soon'), findsOneWidget);
+  });
 }
