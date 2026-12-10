@@ -16,24 +16,24 @@ void main() {
     expect(_maxedRikishi.heightCm, 190.0);
     expect(_maxedRikishi.weightKg, 180.0);
     expect(_maxedRikishi.rank, 'Yokozuna');
-    expect(_maxedRikishi.metabolicEfficiency, 20);
-    expect(_maxedRikishi.durability, 20);
-    expect(_maxedRikishi.potential, 20);
-    expect(_maxedRikishi.spirit, 20);
-    expect(_maxedRikishi.composure, 20);
-    expect(_maxedRikishi.discipline, 20);
+    expect(_maxedRikishi.metabolicEfficiency, 100);
+    expect(_maxedRikishi.durability, 100);
+    expect(_maxedRikishi.potential, 100);
+    expect(_maxedRikishi.spirit, 100);
+    expect(_maxedRikishi.composure, 100);
+    expect(_maxedRikishi.discipline, 100);
     expect(_maxedRikishi.morale, 100.0);
-    expect(_maxedRikishi.oshi, 20);
-    expect(_maxedRikishi.yotsu, 20);
-    expect(_maxedRikishi.tachiai, 20);
-    expect(_maxedRikishi.footwork, 20);
-    expect(_maxedRikishi.power, 20);
-    expect(_maxedRikishi.balance, 20);
-    expect(_maxedRikishi.stamina, 20);
+    expect(_maxedRikishi.oshi, 100);
+    expect(_maxedRikishi.yotsu, 100);
+    expect(_maxedRikishi.tachiai, 100);
+    expect(_maxedRikishi.footwork, 100);
+    expect(_maxedRikishi.power, 100);
+    expect(_maxedRikishi.balance, 100);
+    expect(_maxedRikishi.stamina, 100);
     expect(_maxedRikishi.fatigue, 0.0);
-    expect(_maxedRikishi.cooking, 20);
-    expect(_maxedRikishi.cleaning, 20);
-    expect(_maxedRikishi.maintenance, 20);
+    expect(_maxedRikishi.cooking, 100);
+    expect(_maxedRikishi.cleaning, 100);
+    expect(_maxedRikishi.maintenance, 100);
   });
 
   test('two const Rikishi instances with identical values are identical', () {
@@ -47,24 +47,24 @@ void main() {
       heightCm: 190.0,
       weightKg: 180.0,
       rank: 'Yokozuna',
-      metabolicEfficiency: 20,
-      durability: 20,
-      potential: 20,
-      spirit: 20,
-      composure: 20,
-      discipline: 20,
+      metabolicEfficiency: 100,
+      durability: 100,
+      potential: 100,
+      spirit: 100,
+      composure: 100,
+      discipline: 100,
       morale: 100.0,
-      oshi: 20,
-      yotsu: 20,
-      tachiai: 20,
-      footwork: 20,
-      power: 20,
-      balance: 20,
-      stamina: 20,
+      oshi: 100,
+      yotsu: 100,
+      tachiai: 100,
+      footwork: 100,
+      power: 100,
+      balance: 100,
+      stamina: 100,
       fatigue: 0.0,
-      cooking: 20,
-      cleaning: 20,
-      maintenance: 20,
+      cooking: 100,
+      cleaning: 100,
+      maintenance: 100,
     );
 
     const duplicate = Rikishi(
@@ -77,24 +77,24 @@ void main() {
       heightCm: 190.0,
       weightKg: 180.0,
       rank: 'Yokozuna',
-      metabolicEfficiency: 20,
-      durability: 20,
-      potential: 20,
-      spirit: 20,
-      composure: 20,
-      discipline: 20,
+      metabolicEfficiency: 100,
+      durability: 100,
+      potential: 100,
+      spirit: 100,
+      composure: 100,
+      discipline: 100,
       morale: 100.0,
-      oshi: 20,
-      yotsu: 20,
-      tachiai: 20,
-      footwork: 20,
-      power: 20,
-      balance: 20,
-      stamina: 20,
+      oshi: 100,
+      yotsu: 100,
+      tachiai: 100,
+      footwork: 100,
+      power: 100,
+      balance: 100,
+      stamina: 100,
       fatigue: 0.0,
-      cooking: 20,
-      cleaning: 20,
-      maintenance: 20,
+      cooking: 100,
+      cleaning: 100,
+      maintenance: 100,
     );
 
     expect(identical(first, duplicate), isTrue);
@@ -126,7 +126,7 @@ void main() {
     // Original instance remains unchanged.
     expect(original.age, 25);
     expect(original.weightKg, 180.0);
-    expect(original.spirit, 20);
+    expect(original.spirit, 100);
   });
 
   test('copyWith can explicitly clear nullable university to null', () {

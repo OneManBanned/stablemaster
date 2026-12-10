@@ -29,61 +29,64 @@ class Rikishi {
     required this.cleaning,
     required this.maintenance,
   }) : assert(
-         metabolicEfficiency >= 0 && metabolicEfficiency <= 20,
-         'metabolicEfficiency must be between 0 and 20',
+         metabolicEfficiency >= 0 && metabolicEfficiency <= 100,
+         'metabolicEfficiency must be between 0 and 100',
        ),
        assert(
-         durability >= 0 && durability <= 20,
-         'durability must be between 0 and 20',
+         durability >= 0 && durability <= 100,
+         'durability must be between 0 and 100',
        ),
        assert(
-         potential >= 0 && potential <= 20,
-         'potential must be between 0 and 20',
-       ),
-       assert(spirit >= 0 && spirit <= 20, 'spirit must be between 0 and 20'),
-       assert(
-         composure >= 0 && composure <= 20,
-         'composure must be between 0 and 20',
+         potential >= 0 && potential <= 100,
+         'potential must be between 0 and 100',
        ),
        assert(
-         discipline >= 0 && discipline <= 20,
-         'discipline must be between 0 and 20',
+         spirit >= 0 && spirit <= 100,
+         'spirit must be between 0 and 100',
+       ),
+       assert(
+         composure >= 0 && composure <= 100,
+         'composure must be between 0 and 100',
+       ),
+       assert(
+         discipline >= 0 && discipline <= 100,
+         'discipline must be between 0 and 100',
        ),
        assert(morale >= 0 && morale <= 100, 'morale must be between 0 and 100'),
-       assert(oshi >= 0 && oshi <= 20, 'oshi must be between 0 and 20'),
-       assert(yotsu >= 0 && yotsu <= 20, 'yotsu must be between 0 and 20'),
+       assert(oshi >= 0 && oshi <= 100, 'oshi must be between 0 and 100'),
+       assert(yotsu >= 0 && yotsu <= 100, 'yotsu must be between 0 and 100'),
        assert(
-         tachiai >= 0 && tachiai <= 20,
-         'tachiai must be between 0 and 20',
+         tachiai >= 0 && tachiai <= 100,
+         'tachiai must be between 0 and 100',
        ),
        assert(
-         footwork >= 0 && footwork <= 20,
-         'footwork must be between 0 and 20',
+         footwork >= 0 && footwork <= 100,
+         'footwork must be between 0 and 100',
        ),
-       assert(power >= 0 && power <= 20, 'power must be between 0 and 20'),
+       assert(power >= 0 && power <= 100, 'power must be between 0 and 100'),
        assert(
-         balance >= 0 && balance <= 20,
-         'balance must be between 0 and 20',
+         balance >= 0 && balance <= 100,
+         'balance must be between 0 and 100',
        ),
        assert(
-         stamina >= 0 && stamina <= 20,
-         'stamina must be between 0 and 20',
+         stamina >= 0 && stamina <= 100,
+         'stamina must be between 0 and 100',
        ),
        assert(
          fatigue >= 0 && fatigue <= 100,
          'fatigue must be between 0 and 100',
        ),
        assert(
-         cooking >= 0 && cooking <= 20,
-         'cooking must be between 0 and 20',
+         cooking >= 0 && cooking <= 100,
+         'cooking must be between 0 and 100',
        ),
        assert(
-         cleaning >= 0 && cleaning <= 20,
-         'cleaning must be between 0 and 20',
+         cleaning >= 0 && cleaning <= 100,
+         'cleaning must be between 0 and 100',
        ),
        assert(
-         maintenance >= 0 && maintenance <= 20,
-         'maintenance must be between 0 and 20',
+         maintenance >= 0 && maintenance <= 100,
+         'maintenance must be between 0 and 100',
        );
 
   // Measurements

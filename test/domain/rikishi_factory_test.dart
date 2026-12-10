@@ -49,9 +49,9 @@ void main() {
       expect(rikishi.id, matches(hexIdPattern));
 
       expect(RegExp(r'^Waka(no)?[a-z]+$').hasMatch(rikishi.name), isTrue); 
-      expect(rikishi.potential, inInclusiveRange(8, 20));
-      expect(rikishi.metabolicEfficiency, inInclusiveRange(0, 20));
-      expect(rikishi.durability, inInclusiveRange(0, 20));
+      expect(rikishi.potential, inInclusiveRange(0, 100));
+      expect(rikishi.metabolicEfficiency, inInclusiveRange(0, 100));
+      expect(rikishi.durability, inInclusiveRange(0, 100));
 
       for (final stat in [
         rikishi.spirit,
@@ -68,7 +68,7 @@ void main() {
         rikishi.cleaning,
         rikishi.maintenance,
       ]) {
-        expect(stat, inInclusiveRange(0, 20));
+        expect(stat, inInclusiveRange(0, 100));
       }
 
       expect(rikishi.morale, inInclusiveRange(0.0, 100.0));

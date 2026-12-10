@@ -132,6 +132,8 @@ class _ConditionRow extends StatelessWidget {
   }
 }
 
+String _displayStat(int value) => (value / 5).round().toString();
+
 class _StatSection extends StatelessWidget {
   const _StatSection({required this.heading, required this.stats});
 
@@ -150,7 +152,7 @@ class _StatSection extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(label),
-              Text('$value'),
+              Text(_displayStat(value)),
             ],
           ),
       ],

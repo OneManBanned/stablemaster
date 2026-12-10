@@ -9,9 +9,9 @@ import 'package:stablemaster/domain/models/rikishi.dart';
 import 'package:stablemaster/domain/factories/shikona_generator.dart';
 
 /// Ability-point thresholds for tsukedashi entry, derived from the
-/// 3–11 core band (mean ≈ 73, sd ≈ 8.5).
-const _makushitaThreshold = 85;
-const _sandanmeThreshold = 75;
+/// 15–55 core band (mean ≈ 365, sd ≈ 42.5).
+const _makushitaThreshold = 425;
+const _sandanmeThreshold = 375;
 
 
 /// Generates a randomized Japanese rookie [Rikishi] using [rng].
@@ -60,7 +60,7 @@ const _sandanmeThreshold = 75;
     abilityPoints: abilityPoints,
   );
 
-  // 5. Potential with age modifier, clamped to 8..20.
+  // 5. Potential with age modifier, clamped to 40..100.
   final int potential = _rollPotential(rng, age);
 
   // 6. Metabolic efficiency.
@@ -75,13 +75,15 @@ const _sandanmeThreshold = 75;
   // 8. Weight (kg), derived from height and metabolism, clamped to 75..170.
   final double baseWeight = 80.0 + (heightCm - 170.0) * 0.8;
   final double rawWeight =
-      baseWeight + rng.nextDouble() * 30.0 + (metabolicEfficiency - 10) * 0.5;
+      baseWeight +
+      rng.nextDouble() * 30.0 +
+      (metabolicEfficiency / 5 - 10) * 0.5;
   final double weightKg = _roundOneDecimal(rawWeight.clamp(75.0, 170.0));
 
   // 9. Durability.
   final int durability = _rollHiddenTrait(rng);
 
-  // 10. Three chore stats with age bonus, clamped to 0..20.
+  // 10. Three chore stats with age bonus, clamped to 0..100.
   final int cooking = _rollChoreStat(rng, age);
   final int cleaning = _rollChoreStat(rng, age);
   final int maintenance = _rollChoreStat(rng, age);
@@ -130,8 +132,8 @@ const _sandanmeThreshold = 75;
 
 int _rollAbilityStat(Random rng) {
   return rng.nextDouble() < 0.95
-      ? 3 + rng.nextInt(9)
-      : 12 + rng.nextInt(4);
+      ? 15 + rng.nextInt(41)
+      : 60 + rng.nextInt(16);
 }
 
 String _resolveRank({
@@ -154,62 +156,62 @@ int _rollPotential(Random rng, int age) {
   final double roll = rng.nextDouble();
   final int base;
   if (roll < 0.55) {
-    base = 8 + rng.nextInt(5);
+    base = 40 + rng.nextInt(21);
   } else if (roll < 0.90) {
-    base = 13 + rng.nextInt(4);
+    base = 65 + rng.nextInt(16);
   } else if (roll < 0.99) {
-    base = 17 + rng.nextInt(3);
+    base = 85 + rng.nextInt(11);
   } else {
-    base = 20;
+    base = 100;
   }
 
   final int ageModifier;
   if (age <= 17) {
-    ageModifier = 1;
+    ageModifier = 5;
   } else if (age == 18) {
     ageModifier = 0;
   } else if (age == 19) {
-    ageModifier = -1;
+    ageModifier = -5;
   } else if (age == 20) {
-    ageModifier = -2;
+    ageModifier = -10;
   } else {
-    ageModifier = -3;
+    ageModifier = -15;
   }
 
-  return (base + ageModifier).clamp(8, 20);
+  return (base + ageModifier).clamp(40, 100);
 }
 
 int _rollHiddenTrait(Random rng) {
   final double roll = rng.nextDouble();
   if (roll < 0.05) {
-    return 1 + rng.nextInt(4);
+    return 5 + rng.nextInt(16);
   }
   if (roll < 0.95) {
-    return 5 + rng.nextInt(12);
+    return 25 + rng.nextInt(56);
   }
   if (roll < 0.99) {
-    return 17 + rng.nextInt(3);
+    return 85 + rng.nextInt(11);
   }
-  return 20;
+  return 100;
 }
 
 int _rollChoreStat(Random rng, int age) {
   final int base = rng.nextDouble() < 0.80
-      ? 10 + rng.nextInt(7)
-      : 3 + rng.nextInt(6);
+      ? 50 + rng.nextInt(31)
+      : 15 + rng.nextInt(26);
 
   final int ageBonus;
   if (age <= 17) {
-    ageBonus = 2;
+    ageBonus = 10;
   } else if (age <= 19) {
-    ageBonus = 1;
+    ageBonus = 5;
   } else if (age == 20) {
     ageBonus = 0;
   } else {
-    ageBonus = -1;
+    ageBonus = -5;
   }
 
-  return (base + ageBonus).clamp(0, 20);
+  return (base + ageBonus).clamp(0, 100);
 }
 
 double _rollMorale(Random rng, String rank) {
