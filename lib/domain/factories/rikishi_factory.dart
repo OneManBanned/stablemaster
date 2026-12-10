@@ -6,6 +6,7 @@ import 'dart:math';
 
 import 'package:stablemaster/domain/data/name_pools.dart';
 import 'package:stablemaster/domain/models/rikishi.dart';
+import 'package:stablemaster/domain/models/training_drill.dart';
 import 'package:stablemaster/domain/factories/shikona_generator.dart';
 
 /// Ability-point thresholds for tsukedashi entry, derived from the
@@ -127,6 +128,7 @@ const _sandanmeThreshold = 375;
     cooking: cooking,
     cleaning: cleaning,
     maintenance: maintenance,
+    assignedDrill: TrainingDrill.rest,
   );
 }
 

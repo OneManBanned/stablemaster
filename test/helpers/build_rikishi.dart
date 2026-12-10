@@ -1,4 +1,5 @@
 import 'package:stablemaster/domain/models/rikishi.dart';
+import 'package:stablemaster/domain/models/training_drill.dart';
 
 /// Builds a [Rikishi] test fixture with maxed default values.
 ///
@@ -31,6 +32,7 @@ Rikishi buildRikishi({
   int cooking = 100,
   int cleaning = 100,
   int maintenance = 100,
+  TrainingDrill assignedDrill = TrainingDrill.rest,
 }) {
   return Rikishi(
     name: name,
@@ -60,5 +62,6 @@ Rikishi buildRikishi({
     cooking: cooking,
     cleaning: cleaning,
     maintenance: maintenance,
+    assignedDrill: assignedDrill,
   );
 }

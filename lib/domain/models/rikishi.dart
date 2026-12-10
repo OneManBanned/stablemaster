@@ -1,3 +1,5 @@
+import 'package:stablemaster/domain/models/training_drill.dart';
+
 /// Domain model representing a sumo wrestler (rikishi).
 class Rikishi {
   const Rikishi({
@@ -28,6 +30,7 @@ class Rikishi {
     required this.cooking,
     required this.cleaning,
     required this.maintenance,
+    required this.assignedDrill,
   }) : assert(
          metabolicEfficiency >= 0 && metabolicEfficiency <= 100,
          'metabolicEfficiency must be between 0 and 100',
@@ -126,6 +129,9 @@ class Rikishi {
   final int cleaning;
   final int maintenance;
 
+  // Training
+  final TrainingDrill assignedDrill;
+
   static const Object _unset = Object();
 
   /// Returns a copy of this [Rikishi] with the given fields replaced.
@@ -157,6 +163,7 @@ class Rikishi {
     int? cooking,
     int? cleaning,
     int? maintenance,
+    TrainingDrill? assignedDrill,
   }) {
     return Rikishi(
       name: name ?? this.name,
@@ -188,6 +195,7 @@ class Rikishi {
       cooking: cooking ?? this.cooking,
       cleaning: cleaning ?? this.cleaning,
       maintenance: maintenance ?? this.maintenance,
+      assignedDrill: assignedDrill ?? this.assignedDrill,
     );
   }
 }

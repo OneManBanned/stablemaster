@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stablemaster/domain/models/rikishi.dart';
+import 'package:stablemaster/domain/models/training_drill.dart';
 
 import '../helpers/build_rikishi.dart';
 
@@ -34,6 +35,7 @@ void main() {
     expect(_maxedRikishi.cooking, 100);
     expect(_maxedRikishi.cleaning, 100);
     expect(_maxedRikishi.maintenance, 100);
+    expect(_maxedRikishi.assignedDrill, TrainingDrill.rest);
   });
 
   test('two const Rikishi instances with identical values are identical', () {
@@ -65,6 +67,7 @@ void main() {
       cooking: 100,
       cleaning: 100,
       maintenance: 100,
+      assignedDrill: TrainingDrill.rest,
     );
 
     const duplicate = Rikishi(
@@ -95,6 +98,7 @@ void main() {
       cooking: 100,
       cleaning: 100,
       maintenance: 100,
+      assignedDrill: TrainingDrill.rest,
     );
 
     expect(identical(first, duplicate), isTrue);
