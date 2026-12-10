@@ -122,4 +122,69 @@ class Rikishi {
   final int cooking;
   final int cleaning;
   final int maintenance;
+
+  static const Object _unset = Object();
+
+  /// Returns a copy of this [Rikishi] with the given fields replaced.
+  Rikishi copyWith({
+    String? name,
+    String? id,
+    String? hometown,
+    String? nationality,
+    Object? university = _unset,
+    int? age,
+    double? heightCm,
+    double? weightKg,
+    String? rank,
+    int? metabolicEfficiency,
+    int? durability,
+    int? potential,
+    int? spirit,
+    int? composure,
+    int? discipline,
+    double? morale,
+    int? oshi,
+    int? yotsu,
+    int? tachiai,
+    int? footwork,
+    int? power,
+    int? balance,
+    int? stamina,
+    double? fatigue,
+    int? cooking,
+    int? cleaning,
+    int? maintenance,
+  }) {
+    return Rikishi(
+      name: name ?? this.name,
+      id: id ?? this.id,
+      hometown: hometown ?? this.hometown,
+      nationality: nationality ?? this.nationality,
+      university: identical(university, _unset)
+          ? this.university
+          : university as String?,
+      age: age ?? this.age,
+      heightCm: heightCm ?? this.heightCm,
+      weightKg: weightKg ?? this.weightKg,
+      rank: rank ?? this.rank,
+      metabolicEfficiency: metabolicEfficiency ?? this.metabolicEfficiency,
+      durability: durability ?? this.durability,
+      potential: potential ?? this.potential,
+      spirit: spirit ?? this.spirit,
+      composure: composure ?? this.composure,
+      discipline: discipline ?? this.discipline,
+      morale: morale ?? this.morale,
+      oshi: oshi ?? this.oshi,
+      yotsu: yotsu ?? this.yotsu,
+      tachiai: tachiai ?? this.tachiai,
+      footwork: footwork ?? this.footwork,
+      power: power ?? this.power,
+      balance: balance ?? this.balance,
+      stamina: stamina ?? this.stamina,
+      fatigue: fatigue ?? this.fatigue,
+      cooking: cooking ?? this.cooking,
+      cleaning: cleaning ?? this.cleaning,
+      maintenance: maintenance ?? this.maintenance,
+    );
+  }
 }

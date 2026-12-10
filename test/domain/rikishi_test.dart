@@ -99,4 +99,42 @@ void main() {
 
     expect(identical(first, duplicate), isTrue);
   });
+
+  test('copyWith updates specified fields and preserves all others', () {
+    final original = buildRikishi();
+
+    final updated = original.copyWith(
+      age: 26,
+      weightKg: 185.5,
+      spirit: 18,
+    );
+
+    // Three changed fields have the new values.
+    expect(updated.age, 26);
+    expect(updated.weightKg, 185.5);
+    expect(updated.spirit, 18);
+
+    // Unchanged fields still have their original values.
+    expect(updated.name, original.name);
+    expect(updated.id, original.id);
+    expect(updated.university, original.university);
+    expect(updated.rank, original.rank);
+    expect(updated.morale, original.morale);
+    expect(updated.power, original.power);
+    expect(updated.cooking, original.cooking);
+
+    // Original instance remains unchanged.
+    expect(original.age, 25);
+    expect(original.weightKg, 180.0);
+    expect(original.spirit, 20);
+  });
+
+  test('copyWith can explicitly clear nullable university to null', () {
+    final original = buildRikishi(university: 'Meiji University');
+
+    final cleared = original.copyWith(university: null);
+
+    expect(cleared.university, isNull);
+    expect(original.university, 'Meiji University');
+  });
 }
